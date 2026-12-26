@@ -1,0 +1,10 @@
+/var/log/snapshot/*.log {
+  weekly
+  missingok
+  rotate 52
+  compress
+  delaycompress
+  copytruncate
+  notifempty
+  create 644 root adm
+}
