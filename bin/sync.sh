@@ -1,15 +1,20 @@
 #!/bin/sh
-# do a snapshot of a typical linux host
-
-src=/
-dst=/data/snapshot
-logdir=/var/log/snapshot
-log=$logdir/sync.log
+# do a local snapshot of a typical linux host
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "you must run this as root"
     exit 1
 fi
+
+SRCDIR=/
+DSTDIR=/data/snapshot
+LOGDIR=/var/log/snapshot
+
+[ -r /etc/default/snapshot ] && . /etc/default/snapshot
+
+src=$SRCDIR
+dst=$DSTDIR
+log=$LOGDIR/sync.log
 
 mkdir -p $logdir
 

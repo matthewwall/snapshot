@@ -1,2 +1,2 @@
 # make a snapshot every hour
-10 * * * * root /data/snapshot/sync.sh
+10 * * * * root /opt/snapshot/bin/sync.sh
