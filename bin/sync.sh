@@ -16,7 +16,7 @@ src=$SRCDIR
 dst=$DSTDIR
 log=$LOGDIR/sync.log
 
-mkdir -p $logdir
+mkdir -p $LOGDIR
 
 ts=`date +"%Y-%m-%dT%H:%M:%S"`
 echo "${ts} snapshot $src to $dst with log at $log" | tee -a $log
