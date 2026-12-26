@@ -5,6 +5,13 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 
+if [ ! -d /opt/snapshot ]; then
+    echo "installing to /opt/snapshot"
+    mkdir -p /opt/snapshot
+    mkdir -p /opt/snapshot/bin
+    cp bin/sync.sh /opt/snapshot/bin
+fi
+
 if [ ! -d /var/log/snapshot ]; then
     echo "creating log directory /var/log/snapshot"
     mkdir -p /var/log/snapshot
