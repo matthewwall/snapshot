@@ -16,7 +16,7 @@ rsync -arv "${RSYNC_PATH}" --exclude .cache/pip ${src}home $dst >> $log
 echo "  opt" >> $log
 rsync -arv "${RSYNC_PATH}" ${src}opt $dst >> $log
 echo "  var" >> $log
-rsync -arv "${RSYNC_PATH}" --exclude /var/log/journal --exclude /var/lib/apt --exclude /var/lib/dpkg --exclude /var/lib/systemd --exclude /var/lib/ucf --exclude /var/cache --exclude /var/spool ${src}var $dst >> $log
+rsync -arv "${RSYNC_PATH}" --exclude /var/log/journal --exclude /var/lib/apt --exclude /var/lib/dpkg --exclude /var/lib/systemd --exclude /var/lib/ucf --exclude /var/lib/influxdb --exclude /var/cache --exclude /var/spool ${src}var $dst >> $log
 
 #if [ ! "$src" = "/" ]; then
 #    for d in influxdb grafana eyesee weewx; do
