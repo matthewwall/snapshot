@@ -27,6 +27,6 @@ rsync -arv --exclude .cache/pip ${src}home $dst >> $log
 echo "  opt" >> $log
 rsync -arv ${src}opt $dst >> $log
 echo "  var" >> $log
-rsync -arv --exclude /var/log/journal --exclude /var/lib/apt --exclude /var/lib/dpkg --exclude /var/lib/systemd --exclude /var/lib/ucf --exclude /var/cache ${src}var $dst >> $log
+rsync -arv --exclude /var/log/journal --exclude /var/lib/apt --exclude /var/lib/dpkg --exclude /var/lib/systemd --exclude /var/lib/ucf --exclude /var/cache --exclude /var/spool ${src}var $dst >> $log
 ts=`date +"%Y-%m-%dT%H:%M:%S"`
 echo "${ts} snapshot complete" | tee -a $log
