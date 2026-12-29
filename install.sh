@@ -5,11 +5,23 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 
-if [ ! -d /opt/snapshot ]; then
-    echo "installing to /opt/snapshot"
-    mkdir -p /opt/snapshot
-    mkdir -p /opt/snapshot/bin
-    cp bin/sync.sh /opt/snapshot/bin
+appdir=/opt/snapshot
+
+ts=`date +"%Y-%m-%dT%H:%M:%S"`
+
+if [ ! -d $appdir ]; then
+    echo "creating $appdir"
+    mkdir -p $appdir
+    mkdir -p $appdir/bin
+fi
+
+if [ -d $appdir ]; then
+    if [ -f $appdir/bin/sync.sh ]; then
+        echo "stashing existing sync.sh"
+        mv $appdir/bin/sync.sh $appdir/bin/sync.sh-$ts
+    fi
+    echo "installing sync.sh in $appdir"
+    cp bin/sync.sh $appdir/bin
 fi
 
 if [ ! -d /var/log/snapshot ]; then

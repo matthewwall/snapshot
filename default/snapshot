@@ -1,1 +1,2 @@
-DSTDIR=/data/snapshot
+#DSTDIR=/data/snapshot
+#EXCLUDES="/var/log/journal /var/lib/apt /var/lib/dpkg /var/lib/systemd /var/lib/ucf /var/lib/influxdb /var/cache /var/spool"

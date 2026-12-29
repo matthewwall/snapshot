@@ -9,14 +9,22 @@ fi
 SRCDIR=/
 DSTDIR=/data/snapshot
 LOGDIR=/var/log/snapshot
+EXCLUDES="/var/log/journal /var/lib/apt /var/lib/dpkg /var/lib/systemd /var/lib/ucf /var/lib/influxdb /var/cache /var/spool"
 
 [ -r /etc/default/snapshot ] && . /etc/default/snapshot
+
+mkdir -p $LOGDIR
+mkdir -p $DSTDIR
 
 src=$SRCDIR
 dst=$DSTDIR
 log=$LOGDIR/sync.log
 
-mkdir -p $LOGDIR
+excludes=""
+for d in $SNAPSHOT_EXCLUDES; do
+    excludes="${excludes} --exclude ${d}"
+done
+echo $excludes
 
 ts=`date +"%Y-%m-%dT%H:%M:%S"`
 echo "${ts} snapshot $src to $dst with log at $log" | tee -a $log
@@ -27,6 +35,6 @@ rsync -arv --exclude .cache/pip ${src}home $dst >> $log
 echo "  opt" >> $log
 rsync -arv ${src}opt $dst >> $log
 echo "  var" >> $log
-rsync -arv --exclude /var/log/journal --exclude /var/lib/apt --exclude /var/lib/dpkg --exclude /var/lib/systemd --exclude /var/lib/ucf --exclude /var/lib/influxdb --exclude /var/cache --exclude /var/spool ${src}var $dst >> $log
+rsync -arv $excludes ${src}var $dst >> $log
 ts=`date +"%Y-%m-%dT%H:%M:%S"`
 echo "${ts} snapshot complete" | tee -a $log
